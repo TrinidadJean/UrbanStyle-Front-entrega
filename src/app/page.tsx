@@ -1,103 +1,38 @@
-import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Banner from "@/components/Banner";
+import ProductPreview from "@/components/ProductPreview";
+import Bestseller from "@/components/Bestseller";
+import ExploreByStyle from "@/components/ExploreByStyle";
+import Testimonials from "@/components/Testimonials";
+import NewsletterForm from "@/components/NewsletterForm";
+import Footer from "@/components/Footer";
+// Dummy products
+const dummyProducts = [
+  { id: 1, name: "Casaca Urbana", price: 1200_0, image_url: "https://images.pexels.com/photos/32506747/pexels-photo-32506747.jpeg?_gl=1*wl71vh*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3NjYyJGo0NCRsMCRoMA.." },
+  { id: 2, name: "Polerón Street", price: 8_000, image_url: "https://images.pexels.com/photos/33524565/pexels-photo-33524565.jpeg?_gl=1*jvczv2*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3Njg1JGoyMSRsMCRoMA.." },
+  { id: 3, name: "Short Deportivo", price: 5_000, image_url: "https://images.pexels.com/photos/29417149/pexels-photo-29417149.jpeg?_gl=1*zc0azr*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3NzA5JGo1OSRsMCRoMA.." },
+  { id: 4, name: "Gorra Negra", price: 25_000, image_url: "https://images.pexels.com/photos/28871554/pexels-photo-28871554.jpeg?_gl=1*9dbcg4*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3NzQ2JGoyMiRsMCRoMA.." },
+];
 
-export default function Home() {
+// Dummy bestsellers
+const dummyBestsellers = [
+  { id: 5, name: "Polerón Vintage", price: 60_990, discount: 20, image_url: "https://images.pexels.com/photos/8718385/pexels-photo-8718385.jpeg?_gl=1*dl7hv6*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3ODMwJGo1NyRsMCRoMA.." },
+  { id: 6, name: "Casaca Denim", price: 1550_0, image_url: "https://images.pexels.com/photos/7957441/pexels-photo-7957441.jpeg?_gl=1*13qcowz*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3ODQzJGo0NCRsMCRoMA.." },
+  { id: 7, name: "Short Casual", price: 60_000, discount: 20, image_url: "https://images.pexels.com/photos/7026777/pexels-photo-7026777.jpeg?_gl=1*1puc6op*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3ODgzJGo0JGwwJGgw" },
+  { id: 8, name: "Accesorio Street", price: 30_000, image_url: "https://images.pexels.com/photos/4750192/pexels-photo-4750192.jpeg?_gl=1*mrjj5l*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3OTE5JGo0NCRsMCRoMA.." },
+];
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="bg-white text-black font-sans">
+      <Hero />
+      <Banner />
+      <ProductPreview title="New Collection" products={dummyProducts} />
+      <Bestseller products={dummyBestsellers} />
+      <ExploreByStyle />
+      <Testimonials />
+      <NewsletterForm />
+      <Footer />
     </div>
   );
 }

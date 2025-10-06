@@ -1,0 +1,110 @@
+"use client";
+
+import { useState } from "react";
+import { loginUser } from "../../services/user"; // ruta relativa desde app/login
+import { useUser } from "../../services/UserContext";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { loginWithGoogle } from "@/services/user";
+import { FcGoogle } from "react-icons/fc";
+
+export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const { setUser } = useUser();
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setError(null);
+  setLoading(true);
+  try {
+    const data = await loginUser({ email, password });
+
+    const allowedRoles = ["user", "admin", "superadmin"] as const;
+    if (!allowedRoles.includes(data.role as any)) {
+      throw new Error("Role inválido del backend");
+    }
+
+    localStorage.setItem("token", data.token);
+    setUser({
+      id: data.id,
+      username: data.username,
+      email: data.email,
+      role: data.role as "user" | "admin" | "superadmin",
+    });
+
+    router.push("/");
+  } catch (err: any) {
+    setError(
+      err?.response?.data?.error || 
+      err?.response?.data?.message || 
+      "Error en login, revisa tus credenciales"
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <div className="bg-white shadow-md rounded-lg p-8 w-full max-w-md">
+        <h1 className="text-2xl font-bold text-center mb-6">Iniciar Sesión</h1>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {error && <div className="text-sm text-red-600">{error}</div>}
+          <input
+            type="email"
+            placeholder="Correo electrónico"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:ring-black"
+            required
+          />
+          <input
+            type="password"
+            placeholder="Contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring focus:ring-black"
+            required
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-black text-white rounded py-2 hover:bg-gray-900 transition"
+          >
+            {loading ? "Ingresando..." : "Ingresar"}
+          </button>
+        </form>
+        <p className="text-center text-sm text-gray-600 mt-4">
+          ¿No tienes cuenta?{" "}
+          <a href="/register" className="text-black font-semibold hover:underline">
+            Regístrate
+          </a>
+        </p>
+        <p className="text-sm text-center text-gray-600 mt-2">
+          <a href="/forgot-password" className="text-black font-semibold hover:underline">
+            ¿Olvidaste tu contraseña?
+          </a>
+        </p>
+        <br></br>
+        <button
+          onClick={async () => {
+            try {
+              await loginWithGoogle();
+            } catch (err) {
+              console.error(err);
+            }
+          }}
+          className="w-full flex items-center justify-center gap-3 border border-black text-black py-2 px-4 rounded-md transition-all duration-300 hover:bg-black hover:text-white"
+        >
+          <FcGoogle className="w-5 h-5" />
+          <span className="text-sm font-medium">Iniciar sesión con Google</span>
+        </button>
+
+      </div>
+    </div>
+  );
+}
