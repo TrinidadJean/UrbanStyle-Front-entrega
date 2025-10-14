@@ -1,19 +1,13 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Banner from "@/components/Banner";
-import ProductPreview from "@/components/ProductPreview";
 import Bestseller from "@/components/Bestseller";
 import ExploreByStyle from "@/components/ExploreByStyle";
 import Testimonials from "@/components/Testimonials";
 import NewsletterForm from "@/components/NewsletterForm";
 import Footer from "@/components/Footer";
-// Dummy products
-const dummyProducts = [
-  { id: 1, name: "Casaca Urbana", price: 1200_0, image_url: "https://images.pexels.com/photos/32506747/pexels-photo-32506747.jpeg?_gl=1*wl71vh*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3NjYyJGo0NCRsMCRoMA.." },
-  { id: 2, name: "Polerón Street", price: 8_000, image_url: "https://images.pexels.com/photos/33524565/pexels-photo-33524565.jpeg?_gl=1*jvczv2*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3Njg1JGoyMSRsMCRoMA.." },
-  { id: 3, name: "Short Deportivo", price: 5_000, image_url: "https://images.pexels.com/photos/29417149/pexels-photo-29417149.jpeg?_gl=1*zc0azr*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3NzA5JGo1OSRsMCRoMA.." },
-  { id: 4, name: "Gorra Negra", price: 25_000, image_url: "https://images.pexels.com/photos/28871554/pexels-photo-28871554.jpeg?_gl=1*9dbcg4*_ga*MzE3OTgxOTU5LjE3NDY5MDcyNDQ.*_ga_8JE65Q40S6*czE3NTk0Njc2NDYkbzIyJGcxJHQxNzU5NDY3NzQ2JGoyMiRsMCRoMA.." },
-];
+import NewCollection from "@/components/NewCollection";
+
 
 // Dummy bestsellers
 const dummyBestsellers = [
@@ -27,7 +21,8 @@ export default function HomePage() {
     <div className="bg-white text-black font-sans">
       <Hero />
       <Banner />
-      <ProductPreview title="New Collection" products={dummyProducts} />
+      <NewCollection />
+      
       <Bestseller products={dummyBestsellers} />
       <ExploreByStyle />
       <Testimonials />

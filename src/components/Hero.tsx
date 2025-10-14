@@ -24,7 +24,7 @@ export default function Hero() {
           Ropa urbana que inspira actitud, estilo y autenticidad.
         </p>
         <a
-          href="/shop"
+          href="/products"
           className="mt-6 inline-block px-6 py-3 border border-white text-white hover:bg-white hover:text-black transition duration-300 rounded"
         >
           Explorar colección

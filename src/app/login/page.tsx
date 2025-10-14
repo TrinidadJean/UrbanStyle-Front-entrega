@@ -6,7 +6,8 @@ import { useUser } from "../../services/UserContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { loginWithGoogle } from "@/services/user";
-import { FcGoogle } from "react-icons/fc";
+import { FcGoogle } from "react-icons/fc"; 
+import { PulseLoader } from "react-spinners";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -71,12 +72,19 @@ export default function LoginPage() {
             required
           />
           <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-black text-white rounded py-2 hover:bg-gray-900 transition"
-          >
-            {loading ? "Ingresando..." : "Ingresar"}
-          </button>
+          type="submit"
+          disabled={loading}
+          className="w-full bg-black text-white rounded py-2 hover:bg-gray-900 transition flex justify-center items-center"
+        >
+          {loading ? (
+            <>
+              <PulseLoader color="#fff" size={8} margin={2} />
+              <span className="ml-2">Ingresando...</span>
+            </>
+          ) : (
+            "Ingresar"
+          )}
+        </button>
         </form>
         <p className="text-center text-sm text-gray-600 mt-4">
           ¿No tienes cuenta?{" "}
