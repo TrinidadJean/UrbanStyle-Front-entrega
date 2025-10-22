@@ -14,23 +14,25 @@ import {
 } from "react-icons/fa";
 import { useUser } from "../services/UserContext";
 import { useRouter } from "next/navigation";
-import { getCategories } from "../services/product"; // ✅ IMPORTAMOS EL SERVICIO
-import { Category } from "../services/product.types"; // ✅ IMPORTAMOS EL TIPO
+import { getCategories } from "../services/product";
+import { Category } from "../services/product.types";
+import { useCart } from "../components/cartContext"; // ✅ Importamos el contexto del carrito
 
 export default function Navbar() {
   const [shopOpen, setShopOpen] = useState(false);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
-  const [categories, setCategories] = useState<Category[]>([]); // ✅ NUEVO ESTADO
+  const [categories, setCategories] = useState<Category[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const { user, logout } = useUser();
+  const { items } = useCart(); // ✅ Obtenemos el carrito del contexto
   const router = useRouter();
 
   const [isClient, setIsClient] = useState(false);
   useEffect(() => setIsClient(true), []);
 
-  // ✅ Cargar categorías del backend
+  // Cargar categorías del backend
   useEffect(() => {
     getCategories()
       .then((data) => setCategories(data))
@@ -44,6 +46,9 @@ export default function Navbar() {
   };
 
   if (!isClient) return null;
+
+  // ✅ Contador total del carrito
+  const totalItems = items.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <>
@@ -113,11 +118,20 @@ export default function Navbar() {
               />
             </form>
 
-            <FaShoppingCart
-              className="text-xl text-gray-700 cursor-pointer hover:text-black transition"
+            {/* 🔹 Ícono del carrito con contador */}
+            <div
+              className="relative cursor-pointer"
               onClick={() => router.push("/cart")}
-            />
+            >
+              <FaShoppingCart className="text-xl text-gray-700 hover:text-black transition" />
+              {totalItems > 0 && (
+                <span className="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {totalItems}
+                </span>
+              )}
+            </div>
 
+            {/* 🔹 Usuario */}
             <div className="relative">
               <button
                 onClick={() =>
@@ -187,16 +201,12 @@ export default function Navbar() {
                 />
               </button>
 
-              {/* 🔹 MOSTRAR CATEGORÍAS DINÁMICAMENTE */}
               {shopOpen && (
                 <ul className="ml-4 mt-2 space-y-2 text-gray-600">
                   {categories.length > 0 ? (
                     categories.map((cat) => (
                       <li key={cat.id}>
-                        <Link
-                          href="#"
-                          className="hover:text-black transition"
-                        >
+                        <Link href="#" className="hover:text-black transition">
                           {cat.name}
                         </Link>
                       </li>

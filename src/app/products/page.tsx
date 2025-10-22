@@ -5,6 +5,7 @@ import { Product } from "../../services/product.types";
 import { getProductsPaginated } from "../../services/product";
 import { PulseLoader } from "react-spinners";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCart } from "@/components/cartContext";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -12,6 +13,10 @@ export default function ProductsPage() {
   const [loading, setLoading] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [processing, setProcessing] = useState(false);
+  const [toast, setToast] = useState(false);
+
+  const { addToCart } = useCart(); // ahora llama al backend
 
   useEffect(() => {
     loadProducts();
@@ -33,6 +38,28 @@ export default function ProductsPage() {
   const handleSizeClick = (size: string) => {
     setSelectedSize(size);
   };
+
+  const handleAddToCart = async () => {
+  if (!selectedProduct || !selectedSize) return;
+
+  setProcessing(true);
+  try {
+    // PASAMOS solo el ID del producto, no todo el objeto
+    await addToCart(selectedProduct.id, selectedSize, 1); 
+    setToast(true);
+  } catch (err) {
+    console.error("Error al agregar al carrito:", err);
+  } finally {
+    setProcessing(false);
+  }
+};
+
+  // Ocultar toast automáticamente
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(false), 3000);
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   return (
     <div className="px-6 lg:px-16 py-10 bg-white text-black">
@@ -80,11 +107,7 @@ export default function ProductsPage() {
           className="px-8 py-3 bg-black text-white rounded-full hover:bg-gray-800 transition disabled:opacity-50 flex items-center justify-center mx-auto"
           disabled={loading}
         >
-          {loading ? (
-            <PulseLoader color="#fff" size={8} margin={2} />
-          ) : (
-            "Ver más"
-          )}
+          {loading ? <PulseLoader color="#fff" size={8} margin={2} /> : "Ver más"}
         </button>
       </div>
 
@@ -117,13 +140,9 @@ export default function ProductsPage() {
                 alt={selectedProduct.name}
                 className="w-full h-72 object-cover rounded-2xl mb-4"
               />
-              <h2 className="text-2xl font-bold mb-2 uppercase">
-                {selectedProduct.name}
-              </h2>
+              <h2 className="text-2xl font-bold mb-2 uppercase">{selectedProduct.name}</h2>
               <p className="text-gray-700 mb-4">{selectedProduct.description}</p>
-              <p className="text-lg font-semibold mb-4">
-                Precio: ${selectedProduct.price}
-              </p>
+              <p className="text-lg font-semibold mb-4">Precio: ${selectedProduct.price}</p>
 
               <div>
                 <h3 className="font-semibold mb-2">Tallas disponibles:</h3>
@@ -133,35 +152,49 @@ export default function ProductsPage() {
                       key={s.size}
                       onClick={() => handleSizeClick(s.size)}
                       className={`px-4 py-2 border rounded-xl transition ${
-                        selectedSize === s.size
-                          ? "bg-black text-white"
-                          : "bg-white text-black hover:bg-gray-100"
+                        selectedSize === s.size ? "bg-black text-white" : "bg-white text-black hover:bg-gray-100"
                       }`}
                     >
                       {s.size}
                     </button>
                   ))}
                 </div>
-
                 {selectedSize && (
                   <div className="mt-4 text-gray-700">
                     Stock disponible:{" "}
                     <span className="font-semibold">
-                      {
-                        selectedProduct.sizes?.find(
-                          (s) => s.size === selectedSize
-                        )?.stock
-                      }{" "}
-                      unidades
+                      {selectedProduct.sizes?.find((s) => s.size === selectedSize)?.stock} unidades
                     </span>
                   </div>
                 )}
               </div>
 
-              <div className="mt-6 flex justify-center">
-                <button className="bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition">
-                  Agregar al carrito
+              {/* Botón agregar al carrito */}
+              <div className="mt-6 flex justify-center gap-4 relative">
+                <button
+                  onClick={handleAddToCart}
+                  disabled={!selectedSize || processing}
+                  className={`px-6 py-2 rounded-full text-white transition ${
+                    !selectedSize || processing ? "bg-gray-400 cursor-not-allowed" : "bg-black hover:bg-gray-800"
+                  }`}
+                >
+                  {processing ? "Agregando..." : "Agregar al carrito"}
                 </button>
+
+                {/* Toast */}
+                <AnimatePresence>
+                  {toast && (
+                    <motion.div
+                      key="toast"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 20 }}
+                      className="absolute bottom-16 bg-black text-white px-4 py-2 rounded-lg shadow-lg"
+                    >
+                      Producto agregado al carrito ✅
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </motion.div>
           </motion.div>

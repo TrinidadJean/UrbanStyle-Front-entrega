@@ -1,8 +1,7 @@
 // src/services/api.ts
 import axios from "axios";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://Ecommerce-backend-env.eba-ip3sm4ns.us-east-1.elasticbeanstalk.com";
-
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 const api = axios.create({
   baseURL: API_URL,
   headers: {
